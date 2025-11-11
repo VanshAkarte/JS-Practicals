@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Handling in JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Sign Up Form</h2>
+    <p class="note">* Mandatory fields are required</p>
+
+    <form id="signupForm">
+      <label>First Name <span class="req">*</span></label>
+      <input type="text" id="firstname" placeholder="Enter first name" required>
+
+      <label>Last Name <span class="req">*</span></label>
+      <input type="text" id="lastname" placeholder="Enter last name" required>
+
+      <label>Birthday</label>
+      <div class="birthday">
+        <select id="day"><option value="">Day</option></select>
+        <select id="month"><option value="">Month</option></select>
+        <select id="year"><option value="">Year</option></select>
+      </div>
+
+      <label>Username <span class="req">*</span></label>
+      <input type="text" id="username" placeholder="Choose username" required>
+
+      <label>Email <span class="req">*</span></label>
+      <input type="email" id="email" placeholder="Enter email" required>
+
+      <label>Website</label>
+      <input type="url" id="website" placeholder="Enter website (optional)">
+
+      <label>Password <span class="req">*</span></label>
+      <input type="password" id="password" placeholder="Enter password" required>
+
+      <label>Re-enter Password <span class="req">*</span></label>
+      <input type="password" id="repassword" placeholder="Re-enter password" required>
+
+      <div class="terms">
+        <input type="checkbox" id="terms">
+        <label for="terms">I agree to the <a href="#">terms & conditions</a>.</label>
+      </div>
+
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+  </div>
+</body>
+</html>

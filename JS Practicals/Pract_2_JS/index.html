@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sneaker Shop</title>
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #f7f7f7;
+            --accent-color: #ff4500;
+            --text-color: #333;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-info h3 { margin: 0 0 0.5rem 0; font-size: 1.5rem; }
+        .product-info .price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        .actions { margin-top: auto; }
+        .actions select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        .btn-group { display: flex; gap: 0.5rem; }
+        .btn {
+            flex-grow: 1; padding: 0.75rem; border-radius: 5px; border: none;
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+            text-decoration: none; text-align: center; transition: background-color 0.3s ease;
+        }
+        .add-to-cart { background-color: #333; color: white; }
+        .buy-now { background-color: var(--accent-color); color: white; }
+        
+        /* --- New Cart Section Styles --- */
+        .cart-section {
+            margin-top: 4rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item:last-child { border-bottom: none; }
+        .item-details { flex-grow: 1; }
+        .item-details p { margin: 0; }
+        .item-details span { font-size: 0.9rem; color: #777; }
+        .item-quantity button {
+            width: 30px; height: 30px; border: 1px solid #ccc;
+            background-color: #f9f9f9; cursor: pointer;
+        }
+        .item-quantity span { margin: 0 10px; }
+        .remove-item {
+            background: none; border: none; font-size: 1.5rem;
+            color: #ccc; cursor: pointer; transition: color 0.3s;
+        }
+        .remove-item:hover { color: red; }
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1rem;
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+  <header>
+    <h1>SNEAKYY HEAD 👟</h1>
+  </header>
+
+  <main>
+    <section class="shop">
+      <h2>Select Your Kicks</h2>
+      <div class="product-grid">
+        
+        <div class="product-card" data-id="aj1" data-name="Air Jordan 1" data-price="35000">
+          <img src="image.png" alt="A pair of Air Jordan 1 sneakers">
+          <div class="product-info">
+            <h3>Air Jordan 1</h3>
+            <p class="price">₹35,000</p>
+            <div class="actions">
+              <select class="size-select">
+                <option>Size 8</option>
+                <option>Size 9</option>
+                <option>Size 10</option>
+              </select>
+              <div class="btn-group">
+                <button class="btn add-to-cart">Add to Cart</button>
+                <a href="" class="btn buy-now">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="yz350" data-name="Yeezy Boost 350" data-price="20000">
+          <img src="Yeezy.png" alt="A pair of Yeezy Boost 350 sneakers">
+          <div class="product-info">
+            <h3>Yeezy Boost 350</h3>
+            <p class="price">₹20,000</p>
+            <div class="actions">
+              <select class="size-select">
+                <option>Size 8</option>
+                <option>Size 9</option>
+                <option>Size 10</option>
+              </select>
+              <div class="btn-group">
+                <button class="btn add-to-cart">Add to Cart</button>
+                <a href="" class="btn buy-now">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-id="nkdunk" data-name="Nike Dunk Low" data-price="14000">
+          <img src="Dunk.png" alt="A pair of Nike Dunk Low sneakers">
+          <div class="product-info">
+            <h3>Nike Dunk Low</h3>
+            <p class="price">₹14,000</p>
+            <div class="actions">
+              <select class="size-select">
+                <option>Size 8</option>
+                <option>Size 9</option>
+                <option>Size 10</option>
+              </select>
+              <div class="btn-group">
+                <button class="btn add-to-cart">Add to Cart</button>
+                <a href="" class="btn buy-now">Buy Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cart-section">
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            </div>
+        <div class="cart-total">
+            <strong>Total:</strong> <span id="cart-total-amount">₹0</span>
+        </div>
+        <a href="" class="btn checkout-btn">Proceed to Checkout</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 The Sneaker Shop</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

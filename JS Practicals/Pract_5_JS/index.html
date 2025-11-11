@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Min & Max Finder</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="card">
+        <header>
+            <h1>Interactive Min & Max Finder 💎</h1>
+            <p>Enter numbers below</p>
+        </header>
+
+        <section class="input-section">
+            <input type="text" id="number-input" placeholder=" ">
+            <button id="calculate-btn">Calculate</button>
+        </section>
+
+        <section class="display-section">
+            <h2>Your Array</h2>
+            <div id="array-display" class="array-box">
+                </div>
+        </section>
+
+        <section class="results-section">
+            <div class="result-box min">
+                <h3>Minimum Value</h3>
+                <p id="min-result">...</p>
+            </div>
+            <div class="result-box max">
+                <h3>Maximum Value</h3>
+                <p id="max-result">...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js" defer></script>
+</body>
+</html>
